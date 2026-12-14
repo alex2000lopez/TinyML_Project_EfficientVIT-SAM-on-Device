@@ -1,0 +1,53 @@
+diff --git a/applications/efficientvit_sam/deployment/onnx/export_decoder.py b/applications/efficientvit_sam/deployment/onnx/export_decoder.py
+index 11c5305..fdd6ea7 100644
+--- a/applications/efficientvit_sam/deployment/onnx/export_decoder.py
++++ b/applications/efficientvit_sam/deployment/onnx/export_decoder.py
+@@ -132,6 +132,7 @@ def run_export(
+                 verbose=False,
+                 opset_version=opset,
+                 do_constant_folding=True,
++                dynamo=False,  # patch: torch>=2.9 defaults to the dynamo exporter (needs onnxscript); use the legacy tracer like the original code
+                 input_names=list(dummy_inputs.keys()),
+                 output_names=output_names,
+                 dynamic_axes=dynamic_axes,
+diff --git a/applications/efficientvit_sam/deployment/onnx/export_encoder.py b/applications/efficientvit_sam/deployment/onnx/export_encoder.py
+index 408a6eb..995bd9d 100644
+--- a/applications/efficientvit_sam/deployment/onnx/export_encoder.py
++++ b/applications/efficientvit_sam/deployment/onnx/export_encoder.py
+@@ -108,6 +108,7 @@ def run_export(
+                 verbose=False,
+                 opset_version=opset,
+                 do_constant_folding=True,
++                dynamo=False,  # patch: torch>=2.9 defaults to the dynamo exporter (needs onnxscript); use the legacy tracer like the original code
+                 input_names=list(dummy_input.keys()),
+                 output_names=output_names,
+                 dynamic_axes=dynamic_axes,
+diff --git a/efficientvit/models/nn/__init__.py b/efficientvit/models/nn/__init__.py
+index 3328d2e..a83c0bd 100644
+--- a/efficientvit/models/nn/__init__.py
++++ b/efficientvit/models/nn/__init__.py
+@@ -2,4 +2,7 @@ from .act import *
+ from .drop import *
+ from .norm import *
+ from .ops import *
+-from .triton_rms_norm import *
++try:
++    from .triton_rms_norm import *
++except ImportError:  # triton is unavailable on macOS
++    pass
+diff --git a/efficientvit/models/nn/norm.py b/efficientvit/models/nn/norm.py
+index 103093a..71e87d9 100644
+--- a/efficientvit/models/nn/norm.py
++++ b/efficientvit/models/nn/norm.py
+@@ -4,7 +4,10 @@ import torch
+ import torch.nn as nn
+ from torch.nn.modules.batchnorm import _BatchNorm
+ 
+-from efficientvit.models.nn.triton_rms_norm import TritonRMSNorm2dFunc
++try:
++    from efficientvit.models.nn.triton_rms_norm import TritonRMSNorm2dFunc
++except ImportError:  # triton is unavailable on macOS; only the 'trms2d' norm needs it
++    TritonRMSNorm2dFunc = None
+ from efficientvit.models.utils import build_kwargs_from_config
+ 
+ __all__ = ["LayerNorm2d", "TritonRMSNorm2d", "build_norm", "reset_bn", "set_norm_eps"]

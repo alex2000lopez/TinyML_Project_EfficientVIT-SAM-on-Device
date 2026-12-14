@@ -1,0 +1,1 @@
+upstream: https://github.com/mit-han-lab/efficientvit.git @ de7d7733cc0329f391b33f1f459271562ec27bd5

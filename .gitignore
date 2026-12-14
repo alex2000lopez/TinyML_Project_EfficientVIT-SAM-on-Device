@@ -1,0 +1,50 @@
+# --- data and third-party code (fetched separately, see README) ---
+data/
+efficientvit/
+# --- model weights, tensors and binaries (too large for git / not redistributable) ---
+*.onnx
+*.onnx.data
+*.tflite
+*.pt
+*.pth
+*.bin
+*.f32
+*.f16
+*.u8
+*.npy
+*.npz
+*.so
+*.aar
+*.jar
+*.apk
+*.zip
+*.dlc
+*.so.*
+*.preq
+deliverables/*
+!deliverables/README.md
+# --- build output, caches, IDE files ---
+**/build/
+**/.gradle/
+**/.cxx/
+**/.externalNativeBuild/
+.idea/
+*.iml
+local.properties
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+# --- office temp files and backups ---
+~$*
+*_backup_before_edit.docx
+# --- raw tensor dumps and downloaded binaries ---
+outputs/phone/pf16*
+outputs/phone/pn.*
+outputs/phone/profile_best.json
+android/litert/benchmark_model
+# --- reproduce.sh outputs ---
+work/
+results/
+.venv/
+.venv-fig/

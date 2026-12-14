@@ -1,0 +1,9 @@
+group,model,label,file_mb,res,npu_ms,box,best3,center,random,in_app
+85%,85% int8 fused (app default),85% int8,28.3,512,9.5,78.41,55.20,51.05,46.30,yes
+85%,85% int4/int8 mix fused,85% mix,15.9,512,9.3,78.40,54.85,50.94,45.97,yes
+70%,70% int8 fused,70% int8,24.4,512,8.4,76.72,51.03,48.86,43.80,yes
+70%,70% int4/int8 mix fused,70% mix,13.4,512,8.3,76.75,50.84,48.31,43.45,yes
+rejected,85% A8 + top-20 A16 + QAT fused,85% A8/A16 QAT,28.3,512,8.6,77.50,50.75,48.12,43.16,no
+rejected,85% pure A8 + QAT fused,85% A8 QAT,28.3,512,6.7,57.77,16.05,24.81,21.14,no
+res,85% int8 fused 448 px input,448 px,28.4,448,9.8,73.02,48.65,44.83,39.54,no
+res,85% int8 fused 384 px input,384 px,28.4,384,7.1,72.36,46.76,43.42,37.52,no

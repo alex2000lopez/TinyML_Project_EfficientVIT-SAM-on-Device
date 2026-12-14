@@ -1,0 +1,7 @@
+{
+ "_doc": "leak_eval.py sim configs: embedding source and the per-frame period / latency measured in SAM Live on the S25+ with 1 object in Redact while recording (fp32: 6 threads; median period and latency of the recorded frames).",
+ "fp32_cpu": {"encoder": "torch:orig", "period_ms": 767, "latency_ms": 1573},
+ "npu_int8_85": {"encoder": "onnx:sam_live/app/src/main/assets/l0_nal85_npu_int8_fused.onnx", "period_ms": 33.3, "latency_ms": 41},
+ "fp32_masks_at_npu_speed": {"encoder": "torch:orig", "period_ms": 33.3, "latency_ms": 41},
+ "npu_int8_85_at_fp32_speed": {"encoder": "onnx:sam_live/app/src/main/assets/l0_nal85_npu_int8_fused.onnx", "period_ms": 767, "latency_ms": 1573}
+}

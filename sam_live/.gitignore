@@ -1,0 +1,10 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+# large model files are copied from ../deliverables (see README.md)
+/app/src/main/assets/*.tflite
